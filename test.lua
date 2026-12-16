@@ -21173,23 +21173,4 @@ I[991].Parent = I[960]
 I[992].Parent = I[960]
 end
 return function()
--- Generated from Studio selection
-local CS = game:GetService("CollectionService")
-local ROOT_PARENT = workspace
-local I = {}
-local function set(o, p, v)
-	local ok, err = pcall(function() o[p] = v end)
-	if not ok then warn(`Could not set {o.ClassName}.{p}: {err}`) end
-end
-local parts = {}
-for _, m in script.Parent:GetChildren() do
-	if m:IsA("ModuleScript") and m.Name:match("^Part%d+$") then
-		table.insert(parts, m)
-	end
-end
-table.sort(parts, function(a, b) return a.Name < b.Name end)
-for _, m in parts do
-	require(m)(I, set, CS, ROOT_PARENT)
-end
-print("Rebuilt " .. #parts .. " part(s).")
-end
+
